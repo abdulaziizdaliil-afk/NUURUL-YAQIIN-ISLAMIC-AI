@@ -1,0 +1,35 @@
+import json
+from pathlib import Path
+
+TAFSIR_FOLDER = Path("knowledge/Tafsir")
+
+
+def load_tafsir(surah):
+    file_path = TAFSIR_FOLDER / f"ibn_kathir_surah_{surah}.json"
+
+    if not file_path.exists():
+        return None
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def get_tafsir(surah, ayah):
+    tafsir_data = load_tafsir(surah)
+
+    if tafsir_data is None:
+        return "Tafsiirri suuraa kanaa ammatti hin buufamne."
+
+    for item in tafsir_data:
+        if int(item.get("ayah", 0)) == ayah:
+            return item.get("text", "Tafsiirri aayataa kanaa hin argamne.")
+
+    return "Tafsiirri aayataa kanaa hin argamne."
+
+
+if __name__ == "__main__":
+    result = get_tafsir(1, 1)
+
+    print("NUURUL-YAQIIN ISLAMIC AI")
+    print("TAFSIIR IBN KATHIR")
+    print(result)
