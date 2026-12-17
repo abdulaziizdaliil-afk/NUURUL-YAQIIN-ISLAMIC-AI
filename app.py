@@ -1,5 +1,6 @@
 import streamlit as st
 from quran_search import get_ayah, get_surah_ayah_count
+from tafsir_search import get_tafsir
 st.set_page_config(
     page_title="مركز نور اليقين | NUURUL-YAQIIN ISLAMIC AI",
     page_icon="🕌",
@@ -188,6 +189,28 @@ if st.button("📖 Aayata Qur’aanaa Barbaadi"):
     )
 
     st.caption("Madda: Tanzil Project — Quran Uthmani Text.")
+    tafsir_text = get_tafsir(int(surah_number), int(ayah_number))
+
+    st.markdown("### 📚 Tafsiira Ibn Kathiir / تفسير ابن كثير")
+
+    st.markdown(
+        f"""
+        <div style="
+            background:#fffdf5;
+            border:2px solid #d9b44a;
+            border-radius:15px;
+            padding:20px;
+            direction:rtl;
+            text-align:right;
+            font-size:20px;
+            line-height:2;
+            color:#003b25;
+        ">
+        {tafsir_text}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 # LEARNING CATEGORIES
 st.markdown(
     '<div class="section-title"><h3>📚 Dameewwan Barnootaa / المجالات التعليمية</h3></div>',
