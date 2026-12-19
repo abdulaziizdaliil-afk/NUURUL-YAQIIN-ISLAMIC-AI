@@ -1,6 +1,6 @@
-import streamlit as st
+﻿import streamlit as st
 from quran_search import get_ayah, get_surah_ayah_count
-from tafsir_search import get_tafsir
+from tafsir_search import get_tafsir, get_oromo_tafsir
 st.set_page_config(
     page_title="مركز نور اليقين | NUURUL-YAQIIN ISLAMIC AI",
     page_icon="🕌",
@@ -211,6 +211,40 @@ if st.button("📖 Aayata Qur’aanaa Barbaadi"):
         """,
         unsafe_allow_html=True
     )
+    oromo_tafsir = get_oromo_tafsir(
+        int(surah_number),
+        int(ayah_number)
+    )
+
+    st.markdown("### 🌿 Hiikaa fi Ibsa Afaan Oromoo")
+
+    if oromo_tafsir:
+        st.markdown("**Hiika Aayataa:**")
+        st.write(oromo_tafsir["translation"])
+
+        st.markdown("**Ibsa Aayataa:**")
+        st.write(oromo_tafsir["explanation"])
+
+        st.markdown("**Barumsa Aayataa:**")
+        st.markdown(
+    f"""
+    <div style="
+        background:#e8f5e9;
+        color:#003b25;
+        border:2px solid #d9b44a;
+        border-radius:12px;
+        padding:18px;
+        font-size:18px;
+        line-height:1.8;
+    ">
+        <strong>🌿 Barumsa Aayataa:</strong><br>
+        {oromo_tafsir["lesson"]}
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+    else:
+        st.warning("Hiikni Afaan Oromoo aayata kanaa ammatti hin jiru.")
 # LEARNING CATEGORIES
 st.markdown(
     '<div class="section-title"><h3>📚 Dameewwan Barnootaa / المجالات التعليمية</h3></div>',
