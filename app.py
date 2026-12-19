@@ -91,13 +91,9 @@ st.markdown("""
 }
 
 /* GLOBAL TEXT COLORS */
-.stApp, .stMarkdown, .stMarkdown p,
-.stMarkdown h1, .stMarkdown h2,
-.stMarkdown h3, .stMarkdown h4,
-.stCaption, label {
-    color: #003b25 !important;
+.stApp {
+    color: #003b25;
 }
-
 .stTextArea textarea, .stTextInput input {
     color: #003b25 !important;
     background-color: #ffffff !important;
