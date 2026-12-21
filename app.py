@@ -255,29 +255,31 @@ if st.button("📖 Aayata Qur’aanaa Barbaadi"):
         st.markdown("**Hiika Aayataa:**")
         st.write(oromo_tafsir["translation"])
 
-        st.markdown("**Ibsa Aayataa:**")
-        st.write(oromo_tafsir["explanation"])
+        if oromo_tafsir.get("explanation"):
+            st.markdown("**Ibsa Aayataa:**")
+            st.write(oromo_tafsir["explanation"])
 
-        st.markdown("**Barumsa Aayataa:**")
-        st.markdown(
-    f"""
-    <div style="
-        background:#e8f5e9;
-        color:#003b25;
-        border:2px solid #d9b44a;
-        border-radius:12px;
-        padding:18px;
-        font-size:18px;
-        line-height:1.8;
-    ">
-        <strong>🌿 Barumsa Aayataa:</strong><br>
-        {oromo_tafsir["lesson"]}
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+        if oromo_tafsir.get("lesson"):
+            st.markdown(
+                f"""
+                <div style="
+                    background:#e8f5e9;
+                    color:#003b25;
+                    border:2px solid #d9b44a;
+                    border-radius:12px;
+                    padding:18px;
+                    font-size:18px;
+                    line-height:1.8;
+                ">
+                    <strong>🌿 Barumsa Aayataa:</strong><br>
+                    {oromo_tafsir["lesson"]}
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
     else:
         st.warning("Hiikni Afaan Oromoo aayata kanaa ammatti hin jiru.")
+
 # LEARNING CATEGORIES
 st.markdown(
     '<div class="section-title"><h3>📚 Dameewwan Barnootaa / المجالات التعليمية</h3></div>',
