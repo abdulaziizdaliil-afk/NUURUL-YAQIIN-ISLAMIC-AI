@@ -1,6 +1,7 @@
 ﻿import streamlit as st
 from quran_search import get_ayah, get_surah_ayah_count
 from tafsir_search import get_tafsir, get_oromo_tafsir
+from knowledge.Quran.quran_oromo_search import get_oromo_ayah
 st.set_page_config(
     page_title="مركز نور اليقين | NUURUL-YAQIIN ISLAMIC AI",
     page_icon="🕌",
@@ -178,6 +179,28 @@ with col2:
 
 if st.button("📖 Aayata Qur’aanaa Barbaadi"):
     ayah_text = get_ayah(int(surah_number), int(ayah_number))
+
+    # ARABIC QURAN
+    
+    # OROMO TRANSLATION
+    oromo_data = get_oromo_ayah(
+        int(surah_number),
+        int(ayah_number)
+    )
+
+    if oromo_data:
+        st.subheader("🌍 Hiikkaa Afaan Oromoo")
+        st.write(oromo_data["translation"])
+
+        if oromo_data["footnotes"].strip():
+            st.subheader("📚 Ibsa dabalataa")
+            st.write(oromo_data["footnotes"])
+
+        st.caption(
+            "Madda hiikkaa: Gaalii Abaaboor Abbaagunnaa – QuranEnc"
+        )
+    else:
+        st.warning("Hiikkaan Afaan Oromoo hin argamne.")
 
     st.markdown(
         f"""
