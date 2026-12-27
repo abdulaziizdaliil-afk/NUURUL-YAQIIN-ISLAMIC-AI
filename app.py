@@ -1,7 +1,8 @@
-﻿import streamlit as st
+import streamlit as st
 from quran_search import get_ayah, get_surah_ayah_count
 from tafsir_search import get_tafsir, get_oromo_tafsir
 from knowledge.Quran.quran_oromo_search import get_oromo_ayah
+from gemini_assistant import ask_gemini
 st.set_page_config(
     page_title="مركز نور اليقين | NUURUL-YAQIIN ISLAMIC AI",
     page_icon="🕌",
@@ -137,20 +138,26 @@ st.markdown(
 
 question = st.text_area(
     "Gaaffii kee barreessi:",
-    placeholder="Fakkeenya: Tawhiidni maal jechuudha؟",
+    placeholder="Fakkeenya: Tawhiidni maal jechuudha?",
     height=120
 )
 
-if st.button("📨 Gaaffii Ergi / إرسال السؤال"):
+if st.button("📨 Gaaffii Ergi / أرسل السؤال"):
     if question.strip():
-        st.info("Gaaffiin kee galmaa'eera. Sirni AI deebii kennu sadarkaa itti aanu irratti ni dabalama.")
+        with st.spinner("Deebii qopheessaa jira..."):
+            try:
+                answer = ask_gemini(question, language)
+                st.markdown("### Deebii / الإجابة")
+                st.markdown(answer)
+            except Exception as e:
+                st.error(f"Dogoggorri uumame: {e}")
     else:
         st.warning("Maaloo gaaffii kee barreessi.")
-# QURAN SEARCH SECTION
 
+# QURAN SEARCH SECTION
 st.markdown("""
 <div class="section-title">
-<h3>📖 Qur’aana Qulqulluu / القرآن الكريم</h3>
+<h3>📖 Qur'aana Qulqulluu / القرآن الكريم</h3>
 </div>
 """, unsafe_allow_html=True)
 
@@ -177,11 +184,9 @@ with col2:
         step=1
     )
 
-if st.button("📖 Aayata Qur’aanaa Barbaadi"):
+if st.button("📖 Aayata Qur'aanaa Barbaadi"):
     ayah_text = get_ayah(int(surah_number), int(ayah_number))
 
-    # ARABIC QURAN
-    
     # OROMO TRANSLATION
     oromo_data = get_oromo_ayah(
         int(surah_number),
@@ -221,10 +226,7 @@ if st.button("📖 Aayata Qur’aanaa Barbaadi"):
         unsafe_allow_html=True
     )
 
-    st.caption("Madda: Tanzil Project — Quran Uthmani Text.")
-    tafsir_text = get_tafsir(int(surah_number), int(ayah_number))
-
-    st.markdown("### 📚 Tafsiira Ibn Kathiir / تفسير ابن كثير")
+    st.caption("Madda: Tanzil Project")
 
     st.markdown(
         f"""
@@ -244,6 +246,7 @@ if st.button("📖 Aayata Qur’aanaa Barbaadi"):
         """,
         unsafe_allow_html=True
     )
+
     oromo_tafsir = get_oromo_tafsir(
         int(surah_number),
         int(ayah_number)

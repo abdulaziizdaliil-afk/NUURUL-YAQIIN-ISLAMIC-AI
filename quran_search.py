@@ -36,7 +36,14 @@ def get_surah_ayah_count(surah):
 
 def get_ayah(surah, ayah):
     quran = load_quran()
-    return quran.get((surah, ayah), "Aayanni hin argamne.")
+    text = quran.get((surah, ayah), "Aayanni hin argamne.")
+
+    basmala = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
+
+    if surah > 1 and ayah == 1 and text.startswith(basmala):
+        text = text[len(basmala):].strip()
+
+    return text
 
 
 if __name__ == "__main__":
