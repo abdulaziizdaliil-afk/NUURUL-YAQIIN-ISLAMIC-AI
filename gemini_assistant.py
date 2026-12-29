@@ -131,7 +131,20 @@ STUDENT QUESTION:
                 contents=prompt,
                 config={"max_output_tokens": 1500}
             )
-            return response.text or "Deebiin hin argamne."
+            answer = response.text or "Deebiin hin argamne."
+
+            if language == "Afaan Oromoo":
+                disclaimer = (
+                    "Hubachiisa: Ani gargaaraa barnootaa ti malee, "
+                    "bakka bu'aa hayyootaa ykn namoota fatwaa kennanii miti. "
+                    "Gaaffiiwwan gadi fagoo ta'aniif hayyoota beekumsa "
+                    "amantii qaban gaafachuun barbaachisaadha."
+                )
+
+                if disclaimer not in answer:
+                    answer = answer.rstrip() + "\n\n" + disclaimer
+
+            return answer
 
         except errors.APIError as e:
             if e.code in (503, 504) and attempt < 2:
