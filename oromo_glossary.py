@@ -8,29 +8,31 @@ Jechoota glossary kana keessatti hin jirre irratti
 hiika tilmaamaa hin uumin.
 
 1. Tawhiid (التوحيد):
-Rabbiin tokkicha gochuu; Gooftummaa Isaa,
-ibaadaa Isaaf malu fi Maqaalee fi Amaloota Isaa
-keessatti tokkummaa Isaa mirkaneessuu.
+Rabbiin Gooftummaa Isaa, ibaadaa Isaaf malu,
+Maqaalee fi Sifaata Isaa keessatti tokkicha
+ta'uu mirkaneessuu.
 
 2. Shirk (الشرك):
-Rabbiin waliin waan biraa hiriyaa gochuu;
-waan ibaadaa keessatti Rabbiif qofa malu
-waan biraatiif kennuu.
+Waan Rabbiif qofa malu keessatti waan biraa
+Isa waliin qindeessuu; keessumaa ibaadaa
+keessatti Rabbiif hiriyaa godhuu.
 
 3. Ibaadaa (العبادة):
-Waan Rabbiin jaallatu fi itti gammadu keessaa
-jechootaa fi hojiiwwan mul'atanis ta'e dhokatoo.
+Jechootaa fi hojiiwwan alaa fi keessaa keessaa
+waan Rabbiin jaallatu fi itti gammadu hunda.
 
 4. Rubuubiyyah (الربوبية):
-Tokkummaa Gooftummaa; Rabbiin Uumaa,
-Abbaa taayitaa fi Bulchaa uumama hundaati amanuu.
+Rabbiin Uumaa, Abbaa aangoo, Bulchaa fi
+Rizqii kennituu uumama hundaati jedhanii amanuu.
 
 5. Uluuhiyyah (الألوهية):
-Rabbiin qofa gabbaruu; ibaadaa hunda
-Isaaf qofa gochuu.
+Rabbiin qofa gabbaruu; hojiiwwan ibaadaa
+hunda Isaaf qofa gochuu.
 
 6. Asmaa' was-Sifaat (الأسماء والصفات):
-Maqaalee fi Amaloota Rabbii.
+Maqaalee gaggaarii fi Sifaata guutuu Rabbii
+Qur'aanaa fi Sunnah keessatti dhufan irratti
+akkaataa ulfina Isaatiif malu amanuu.
 
 7. Ikhlaas (الإخلاص):
 Hojii ibaadaa Rabbiif qofa gochuu;

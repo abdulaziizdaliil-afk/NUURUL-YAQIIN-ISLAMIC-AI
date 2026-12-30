@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 from quran_search import get_ayah, get_surah_ayah_count
 from tafsir_search import get_tafsir, get_oromo_tafsir
 from knowledge.Quran.quran_oromo_search import get_oromo_ayah
@@ -227,61 +227,57 @@ if st.button("📖 Aayata Qur'aanaa Barbaadi"):
     )
 
     st.caption("Madda: Tanzil Project")
+    if language == "العربية":
+        tafsir_text = get_tafsir(
+            int(surah_number),
+            int(ayah_number)
+        )
 
-    st.markdown(
-        f"""
-        <div style="
-            background:#fffdf5;
-            border:2px solid #d9b44a;
-            border-radius:15px;
-            padding:20px;
-            direction:rtl;
-            text-align:right;
-            font-size:20px;
-            line-height:2;
-            color:#003b25;
-        ">
-        {tafsir_text}
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+        st.markdown("### 📚 تفسير ابن كثير")
 
-    oromo_tafsir = get_oromo_tafsir(
-        int(surah_number),
-        int(ayah_number)
-    )
+        st.markdown(
+            f"""
+            <div style="
+                background:#fffdf5;
+                border:2px solid #d9b44a;
+                border-radius:15px;
+                padding:20px;
+                direction:rtl;
+                text-align:right;
+                font-size:20px;
+                line-height:2;
+                color:#003b25;
+            ">
+                {tafsir_text}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
-    st.markdown("### 🌿 Hiikaa fi Ibsa Afaan Oromoo")
+    elif language == "Afaan Oromoo":
+        oromo_tafsir = get_oromo_tafsir(
+            int(surah_number),
+            int(ayah_number)
+        )
 
-    if oromo_tafsir:
-        st.markdown("**Hiika Aayataa:**")
-        st.write(oromo_tafsir["translation"])
+        st.markdown("### 🌿 Hiikaa fi Ibsa Afaan Oromoo")
 
-        if oromo_tafsir.get("explanation"):
-            st.markdown("**Ibsa Aayataa:**")
-            st.write(oromo_tafsir["explanation"])
+        if oromo_tafsir:
+            st.markdown("**Hiika Aayataa:**")
+            st.write(oromo_tafsir["translation"])
 
-        if oromo_tafsir.get("lesson"):
-            st.markdown(
-                f"""
-                <div style="
-                    background:#e8f5e9;
-                    color:#003b25;
-                    border:2px solid #d9b44a;
-                    border-radius:12px;
-                    padding:18px;
-                    font-size:18px;
-                    line-height:1.8;
-                ">
-                    <strong>🌿 Barumsa Aayataa:</strong><br>
-                    {oromo_tafsir["lesson"]}
-                </div>
-                """,
-                unsafe_allow_html=True
+            if oromo_tafsir.get("explanation"):
+                st.markdown("**Ibsa Aayataa:**")
+                st.write(oromo_tafsir["explanation"])
+
+            if oromo_tafsir.get("lesson"):
+                st.markdown("**🌿 Barumsa Aayataa:**")
+                st.write(oromo_tafsir["lesson"])
+
+        else:
+            st.warning(
+                "Hiikni Afaan Oromoo aayata kanaa ammatti hin jiru."
             )
-    else:
-        st.warning("Hiikni Afaan Oromoo aayata kanaa ammatti hin jiru.")
 
 # LEARNING CATEGORIES
 st.markdown(

@@ -10,7 +10,7 @@ def load_tafsir(surah):
     if not file_path.exists():
         return None
 
-    with open(file_path, "r", encoding="utf-8") as file:
+    with open(file_path, "r", encoding="utf-8-sig") as file:
         return json.load(file)
 
 
@@ -21,7 +21,7 @@ def get_tafsir(surah, ayah):
         return "Tafsiirri suuraa kanaa ammatti hin buufamne."
 
     for item in tafsir_data:
-        if int(item.get("ayah", 0)) == ayah:
+        if int(item.get("ayah", 0)) == int(ayah):
             return item.get("text", "Tafsiirri aayataa kanaa hin argamne.")
 
     return "Tafsiirri aayataa kanaa hin argamne."
@@ -33,7 +33,7 @@ def load_oromo_tafsir(surah):
     if not file_path.exists():
         return None
 
-    with open(file_path, "r", encoding="utf-8") as file:
+    with open(file_path, "r", encoding="utf-8-sig") as file:
         return json.load(file)
 
 
@@ -44,19 +44,19 @@ def get_oromo_tafsir(surah, ayah):
         return None
 
     for item in tafsir_data:
-        if int(item.get("ayah", 0)) == ayah:
+        if int(item.get("ayah", 0)) == int(ayah):
             return item
 
     return None
 
 
 if __name__ == "__main__":
-    result = get_tafsir(1, 1)
+    result = get_tafsir(2, 1)
     oromo_result = get_oromo_tafsir(1, 1)
 
     print("NUURUL-YAQIIN ISLAMIC AI")
     print("TAFSIIR IBN KATHIR")
-    print(result)
+    print(result[:500] if result else result)
 
     print("\nTAFSIIRA AFAAN OROMOO")
     print(oromo_result)
