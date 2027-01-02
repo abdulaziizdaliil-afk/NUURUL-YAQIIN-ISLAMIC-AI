@@ -1,7 +1,15 @@
 import json
 from pathlib import Path
+from functools import lru_cache
+
+import requests
 
 TAFSIR_FOLDER = Path("knowledge/Tafsir")
+
+API_URL = (
+    "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api"
+    "@v1.4.1/tafsir/ar-tafsir-ibn-kathir/{surah}.json"
+)
 
 
 def load_tafsir(surah):
@@ -14,15 +22,34 @@ def load_tafsir(surah):
         return json.load(file)
 
 
+@lru_cache(maxsize=16)
+def load_remote_tafsir(surah):
+    url = API_URL.format(surah=surah)
+
+    try:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
+        return response.json()
+
+    except Exception:
+        return None
+
+
 def get_tafsir(surah, ayah):
     tafsir_data = load_tafsir(surah)
 
     if tafsir_data is None:
-        return "Tafsiirri suuraa kanaa ammatti hin buufamne."
+        tafsir_data = load_remote_tafsir(int(surah))
+
+    if tafsir_data is None:
+        return "Tafsiirri suuraa kanaa amma argachuun hin danda'amne."
 
     for item in tafsir_data:
         if int(item.get("ayah", 0)) == int(ayah):
-            return item.get("text", "Tafsiirri aayataa kanaa hin argamne.")
+            return item.get(
+                "text",
+                "Tafsiirri aayataa kanaa hin argamne."
+            )
 
     return "Tafsiirri aayataa kanaa hin argamne."
 
